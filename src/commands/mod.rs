@@ -12,6 +12,7 @@ pub mod metadata;
 pub mod spec;
 pub mod status;
 pub mod structure;
+pub mod update;
 
 /// The structured outcome of a CLI command, serialized for `--json` output and rendered as
 /// human-readable text otherwise. Each variant maps to a stable exit status.

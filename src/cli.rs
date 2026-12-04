@@ -86,6 +86,7 @@ fn build_cli() -> Command {
         .subcommand(commands::spec::command())
         .subcommand(commands::implementation::command())
         .subcommand(commands::install::command())
+        .subcommand(commands::update::command())
         .subcommand(commands::metadata::command())
         .subcommand(commands::compliance::command())
         .subcommand(commands::structure::command())
@@ -134,6 +135,7 @@ fn dispatch_with_session(
         Some(("spec", sub)) => commands::spec::run(session, sub),
         Some(("impl", sub)) => commands::implementation::run(session, sub),
         Some(("install", sub)) => commands::install::run(session, sub),
+        Some(("update", sub)) => commands::update::run(session, sub),
         Some(("metadata", sub)) => commands::metadata::run(session, sub),
         Some(("compliance", sub)) => commands::compliance::run(session, sub),
         Some(("structure", sub)) => commands::structure::run(session, sub),

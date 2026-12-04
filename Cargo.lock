@@ -1076,7 +1076,7 @@ dependencies = [
 
 [[package]]
 name = "specman-cli"
-version = "4.0.0"
+version = "4.1.0"
 dependencies = [
  "assert_cmd",
  "clap",

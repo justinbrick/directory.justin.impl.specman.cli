@@ -1,0 +1,21 @@
+{
+  "references": [
+    {
+      "alias": "specman-cli",
+      "path": "spec/specman-cli",
+      "requested": "v3.0.0",
+      "resolved": "9de0352572ce62949e2d9f47f081a47411b47dc0",
+      "transitive": false,
+      "url": "https://github.com/justinbrick/directory.justin.spec.specman.cli.git"
+    },
+    {
+      "alias": "specman-core",
+      "path": "spec/specman-cli/spec/specman-core",
+      "requested": "v6.1.0",
+      "resolved": "3066de25feacffe0d1ec7b59f34f8d1795b36d6e",
+      "transitive": true,
+      "url": "https://github.com/justinbrick/directory.justin.spec.specman.core.git"
+    }
+  ],
+  "version": 1
+}

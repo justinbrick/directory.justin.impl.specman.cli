@@ -75,6 +75,10 @@ impl CliError {
         self.status
     }
 
+    pub fn message(&self) -> &str {
+        &self.message
+    }
+
     pub fn exit_code(&self) -> ExitCode {
         ExitCode::from(self.status.code())
     }
