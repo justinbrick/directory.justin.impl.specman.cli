@@ -1,8 +1,10 @@
 use clap::{ArgMatches, Command};
 
-use crate::commands::{CommandResult, install};
+use specman::{load_manifest, update};
+
+use crate::commands::{CommandResult, install::InstallReport};
 use crate::context::CliSession;
-use crate::error::{CliError, ExitStatus};
+use crate::error::CliError;
 
 pub fn command() -> Command {
     Command::new("update")
@@ -10,62 +12,19 @@ pub fn command() -> Command {
 }
 
 pub fn run(session: &CliSession, _matches: &ArgMatches) -> Result<CommandResult, CliError> {
-    let lockfile = session.workspace_paths.root().join("specman.lock");
-    let backup = session
-        .workspace_paths
-        .root()
-        .join(".specman.lock.update-backup");
+    let manifest_path = session.workspace_paths.root().join("specman.json");
+    let project = load_manifest(&manifest_path).map_err(CliError::from)?;
+    let result = update(&project, &session.workspace_paths).map_err(CliError::from)?;
 
-    if backup.exists() {
-        return Err(CliError::new(
-            format!("refusing to overwrite existing backup {}", backup.display()),
-            ExitStatus::Io,
-        ));
-    }
+    let report = InstallReport {
+        requested: result.entries.len(),
+        entries: result.entries,
+        materialized: result
+            .materialized
+            .iter()
+            .map(|path| path.display().to_string())
+            .collect(),
+    };
 
-    let had_lockfile = lockfile.exists();
-    if had_lockfile {
-        std::fs::rename(&lockfile, &backup).map_err(|err| {
-            CliError::new(
-                format!("failed to stage {} for update: {err}", lockfile.display()),
-                ExitStatus::Io,
-            )
-        })?;
-    }
-
-    match install::run(session, _matches) {
-        Ok(result) => {
-            if had_lockfile {
-                std::fs::remove_file(&backup).map_err(|err| {
-                    CliError::new(
-                        format!(
-                            "updated lockfile but failed to remove backup {}: {err}",
-                            backup.display()
-                        ),
-                        ExitStatus::Io,
-                    )
-                })?;
-            }
-            Ok(result)
-        }
-        Err(err) => {
-            if had_lockfile {
-                // `specman::install` writes atomically, so a failed update should not leave a
-                // stale or partial lockfile in place. Restore the previous pins instead.
-                let _ = std::fs::remove_file(&lockfile);
-                if let Err(restore_err) = std::fs::rename(&backup, &lockfile) {
-                    return Err(CliError::new(
-                        format!(
-                            "dependency update failed: {}; additionally failed to restore {}: {}",
-                            err.message(),
-                            lockfile.display(),
-                            restore_err
-                        ),
-                        ExitStatus::Io,
-                    ));
-                }
-            }
-            Err(err)
-        }
-    }
+    Ok(CommandResult::Install { report })
 }

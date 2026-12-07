@@ -64,7 +64,7 @@ fn metadata_references_requires_spec_project() {
 }
 
 #[test]
-fn metadata_references_add_removes() {
+fn metadata_references_remove_updates_lockfile_without_network() {
     let temp = scaffold();
 
     cli()
@@ -75,24 +75,11 @@ fn metadata_references_add_removes() {
 
     cli()
         .current_dir(temp.path())
-        .args([
-            "metadata",
-            "references",
-            "add",
-            &format!("dep=https://github.com/owner/dep.git@{}", hash(3)),
-        ])
+        .args(["metadata", "references", "remove", "--alias", "missing"])
         .assert()
         .success();
 
+    assert!(temp.path().join("specman.lock").is_file());
     let manifest = fs::read_to_string(temp.path().join("specman.json")).unwrap();
-    assert!(manifest.contains("dep.git"));
-
-    cli()
-        .current_dir(temp.path())
-        .args(["metadata", "references", "remove", "--alias", "dep"])
-        .assert()
-        .success();
-
-    let manifest = fs::read_to_string(temp.path().join("specman.json")).unwrap();
-    assert!(!manifest.contains("dep.git"));
+    assert!(!manifest.contains("missing"));
 }

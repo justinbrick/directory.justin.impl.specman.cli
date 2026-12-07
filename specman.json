@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/justinbrick/directory.justin.spec.specman/v6.0.2/models/specman.schema.json",
+  "$schema": "https://raw.githubusercontent.com/justinbrick/directory.justin.spec.specman/v6.1.1/models/specman.schema.json",
   "name": "Specification Manager CLI",
   "description": "A CLI implementation of specification manager, meant for running specification management commands in a terminal.",
   "tags": ["cli", "implementation", "standardization"],

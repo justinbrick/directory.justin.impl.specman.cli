@@ -1052,9 +1052,9 @@ checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
 
 [[package]]
 name = "specman"
-version = "6.0.2"
+version = "6.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0ebc840a514e5e0292f1751b27c380f4cb186b7c49028329a292cbc8d814e531"
+checksum = "68c1101511ed2cbd43db9254be3d83343c28b86aa3154938d89b05db83aec69b"
 dependencies = [
  "getrandom 0.2.17",
  "hex",
@@ -1076,7 +1076,7 @@ dependencies = [
 
 [[package]]
 name = "specman-cli"
-version = "4.1.0"
+version = "4.1.1"
 dependencies = [
  "assert_cmd",
  "clap",
