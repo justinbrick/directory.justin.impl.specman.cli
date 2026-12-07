@@ -19,7 +19,7 @@ thiserror = "1"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
 serde_yaml = "0.9"
-specman = { version = "6.1.1" }
+specman = { version = "6.1.2" }
 
 [dev-dependencies]
 assert_cmd = "2"
